@@ -61,7 +61,7 @@ export default function Project(props: Props) {
         <div className="flex shrink-0 items-center">
           {projectLink && (
             <a
-              className="inline-flex items-center gap-2 rounded border border-dvrpc-blue-3 bg-dvrpc-blue-3 px-3 py-2 text-sm font-semibold text-white! transition-colors hover:border-dvrpc-blue-1 hover:bg-dvrpc-blue-1 hover:text-white! hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dvrpc-blue-3"
+              className="inline-flex items-center gap-2 rounded border border-primary-solid bg-primary-solid px-3 py-2 text-sm font-semibold text-on-primary! transition-colors hover:border-primary-solid-hover hover:bg-primary-solid-hover hover:text-on-primary! hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               href={projectLink}
               target="_blank"
               rel="noopener noreferrer"
@@ -74,7 +74,11 @@ export default function Project(props: Props) {
       </div>
 
       <div>
-        <a href={projectLink} target="_blank" rel="noopener noreferrer">
+        <a
+          href={projectLink ? projectLink : '#'}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <img
             src={thumbnailLink?.trim() || TCDI_LOGO_URL}
             alt={`Thumbnail of ${title}`}
@@ -82,7 +86,7 @@ export default function Project(props: Props) {
           />
         </a>
         <div
-          className="text-justify"
+          className="project-abstract text-justify"
           dangerouslySetInnerHTML={{ __html: abstract }}
         />
       </div>
@@ -122,7 +126,7 @@ export default function Project(props: Props) {
                 {projectContactName && projectContactId ? (
                   <a
                     href={`mailto:${projectContactId}@dvrpc.org`}
-                    className="text-blue-600 hover:text-blue-800 underline"
+                    className="text-link hover:text-link-hover underline"
                   >
                     {projectContactName}
                   </a>

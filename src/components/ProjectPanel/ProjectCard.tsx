@@ -66,9 +66,9 @@ const ProjectCard = (props: Props) => {
       onMouseLeave={() =>
         geoType === 'csa' ? onCsaHover(null) : onProjectHover(null)
       }
-      className={`flex border-l-6 ${borderColor} w-full min-w-0 shadow-[0px_2px_4px_0px_#0000004d] border-t border-dvrpc-gray-7 rounded p-2 hover:shadow-[0px_4px_8px_0px_#0000004d] transition-colors hover:cursor-pointer pr-4 `}
+      className={`flex border-l-6 ${borderColor} w-full min-w-0 shadow-[0px_2px_4px_0px_#0000004d] border-t border-dvrpc-gray-7 rounded p-2 hover:shadow-[0px_4px_8px_0px_#0000004d] transition-colors hover:cursor-pointer pr-4 dark:bg-card dark:border-r dark:border-b dark:border-t-dvrpc-gray-6 dark:border-r-dvrpc-gray-6 dark:border-b-dvrpc-gray-6 dark:hover:bg-dvrpc-gray-7 dark:hover:border-r-dvrpc-gray-5 dark:hover:border-b-dvrpc-gray-5 dark:hover:border-t-dvrpc-gray-5 dark:hover:shadow-[0px_4px_10px_0px_#00000080]`}
     >
-      <div ref={thumbnailRef} className="w-54 h-42 bg-dvrpc-gray-7/40">
+      <div ref={thumbnailRef} className="w-54 h-42 bg-dvrpc-gray-7/40 dark:bg-dvrpc-gray-6/40">
         {isInView && (
           <img
             src={thumbnailLink?.trim() || TCDI_LOGO_URL}
@@ -95,12 +95,16 @@ const ProjectCard = (props: Props) => {
             className="relative rounded-full transition-transform duration-150 hover:scale-110 hover:drop-shadow-md focus:outline-none"
           >
             <MapPin
-              color={pinHovered ? '#005475' : '#0078ae'}
-              fill={pinHovered ? '#0078ae66' : 'none'}
+              style={{
+                color: pinHovered
+                  ? 'var(--primary-hover)'
+                  : 'var(--primary)',
+              }}
+              fill={pinHovered ? 'var(--primary-fill)' : 'none'}
             />
             <span
               role="tooltip"
-              className={`pointer-events-none absolute top-full right-0 z-10 mt-1 rounded bg-dvrpc-gray-1 px-2 py-1 text-xs whitespace-nowrap text-white shadow-md transition-opacity duration-150 ${
+              className={`pointer-events-none absolute top-full right-0 z-10 mt-1 rounded bg-tooltip px-2 py-1 text-xs whitespace-nowrap text-tooltip-foreground shadow-md transition-opacity duration-150 ${
                 pinHovered ? 'opacity-100' : 'opacity-0'
               }`}
             >
@@ -110,7 +114,7 @@ const ProjectCard = (props: Props) => {
         </div>
         <p className="italic line-clamp-1">{`${agency} - ${formatDate(publicationDate)}: ${projectTypeText[geoType]}`}</p>
         <p
-          className={`line-clamp-4 mt-3`}
+          className="project-abstract line-clamp-4 mt-3"
           dangerouslySetInnerHTML={{ __html: abstract }}
         ></p>
       </div>

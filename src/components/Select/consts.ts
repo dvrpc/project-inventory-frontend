@@ -1,16 +1,71 @@
+const ACTIVE_BORDER = 'var(--primary)';
+const ACTIVE_BORDER_HOVER = 'var(--primary-hover)';
+const INACTIVE_BORDER = 'var(--border-color)';
+const SURFACE = 'var(--surface)';
+const SURFACE_MUTED = 'var(--surface-muted)';
+const PRIMARY_SOFT = 'var(--primary-soft)';
+const PRIMARY = 'var(--primary)';
+const PRIMARY_HOVER = 'var(--primary-hover)';
+const TEXT_MUTED = 'var(--muted)';
+const FOREGROUND = 'var(--foreground)';
+
+const sharedMenuStyles = {
+  menu: (base: any) => ({
+    ...base,
+    backgroundColor: SURFACE,
+    border: `1px solid ${INACTIVE_BORDER}`,
+    maxHeight: 'none',
+  }),
+  menuList: (base: any) => ({
+    ...base,
+    maxHeight: '300px',
+    paddingTop: 4,
+    paddingBottom: 4,
+  }),
+  option: (base: any, state: any) => ({
+    ...base,
+    cursor: state?.isDisabled ? 'not-allowed' : 'pointer',
+    backgroundColor: state?.isSelected
+      ? PRIMARY_SOFT
+      : state?.isFocused
+        ? SURFACE_MUTED
+        : 'transparent',
+    color: state?.isDisabled
+      ? TEXT_MUTED
+      : state?.isSelected
+        ? PRIMARY_HOVER
+        : FOREGROUND,
+    ':active': {
+      ...base[':active'],
+      backgroundColor: PRIMARY_SOFT,
+    },
+  }),
+  noOptionsMessage: (base: any) => ({
+    ...base,
+    color: TEXT_MUTED,
+  }),
+  loadingMessage: (base: any) => ({
+    ...base,
+    color: TEXT_MUTED,
+  }),
+  groupHeading: (base: any) => ({
+    ...base,
+    color: TEXT_MUTED,
+  }),
+};
+
 export const filterCustomStyles = {
+  ...sharedMenuStyles,
   control: (base: any, state: any) => {
     const isActive =
       Boolean(state?.hasValue) ||
       Boolean((state?.selectProps as any)?.hasActiveSelection);
-    const activeBorder = '#0078ae';
-    const inactiveBorder = '#cbd5da';
     return {
       ...base,
       borderRadius: '19px',
-      borderColor: isActive ? activeBorder : inactiveBorder,
+      borderColor: isActive ? ACTIVE_BORDER : INACTIVE_BORDER,
       borderWidth: isActive ? '2px' : '1px',
-      backgroundColor: base.backgroundColor ?? '#fff',
+      backgroundColor: SURFACE,
       boxShadow: base.boxShadow,
       cursor: state?.isDisabled ? 'not-allowed' : 'pointer',
       minHeight: '2.5rem',
@@ -21,8 +76,8 @@ export const filterCustomStyles = {
       left: 0,
       right: 0,
       '&:hover': {
-        borderColor: isActive ? '#005475' : '#0078ae',
-        backgroundColor: isActive ? '#eff6fb' : '#f9fafb',
+        borderColor: isActive ? ACTIVE_BORDER_HOVER : ACTIVE_BORDER,
+        backgroundColor: isActive ? PRIMARY_SOFT : SURFACE_MUTED,
         cursor: state?.isDisabled ? 'not-allowed' : 'pointer',
       },
     };
@@ -35,11 +90,12 @@ export const filterCustomStyles = {
   input: (base: any) => ({
     ...base,
     marginLeft: '8px',
+    color: FOREGROUND,
   }),
   placeholder: (base: any) => ({
     ...base,
     marginLeft: '8px',
-    color: '#767676',
+    color: TEXT_MUTED,
   }),
   singleValue: (base: any, state: any) => ({
     ...base,
@@ -47,24 +103,25 @@ export const filterCustomStyles = {
     color:
       Boolean(state?.hasValue) ||
       Boolean((state?.selectProps as any)?.hasActiveSelection)
-        ? '#005475'
+        ? PRIMARY_HOVER
         : base.color,
   }),
   multiValue: (base: any) => ({
     ...base,
-    color: '#005475',
+    backgroundColor: PRIMARY_SOFT,
+    color: PRIMARY,
   }),
   multiValueLabel: (base: any) => ({
     ...base,
-    color: '#005475',
+    color: PRIMARY,
   }),
   multiValueRemove: (base: any) => ({
     ...base,
-    color: '#005475',
+    color: PRIMARY,
     ':hover': {
       ...base[':hover'],
-      backgroundColor: '#deecf4',
-      color: '#005475',
+      backgroundColor: PRIMARY,
+      color: SURFACE,
     },
   }),
   dropdownIndicator: (base: any, state: any) => {
@@ -73,10 +130,10 @@ export const filterCustomStyles = {
       Boolean((state?.selectProps as any)?.hasActiveSelection);
     return {
       ...base,
-      color: isActive ? '#005475' : base.color,
+      color: isActive ? PRIMARY : TEXT_MUTED,
       ':hover': {
         ...base[':hover'],
-        color: isActive ? '#005475' : base.color,
+        color: isActive ? PRIMARY_HOVER : FOREGROUND,
       },
     };
   },
@@ -86,10 +143,10 @@ export const filterCustomStyles = {
       Boolean((state?.selectProps as any)?.hasActiveSelection);
     return {
       ...base,
-      color: isActive ? '#005475' : base.color,
+      color: isActive ? PRIMARY : TEXT_MUTED,
       ':hover': {
         ...base[':hover'],
-        color: isActive ? '#005475' : base.color,
+        color: isActive ? PRIMARY_HOVER : FOREGROUND,
       },
     };
   },
@@ -99,43 +156,53 @@ export const filterCustomStyles = {
       Boolean((state?.selectProps as any)?.hasActiveSelection);
     return {
       ...base,
-      backgroundColor: isActive ? '#0078ae' : base.backgroundColor,
+      backgroundColor: isActive ? PRIMARY : INACTIVE_BORDER,
     };
   },
-  menu: (base: any) => ({
-    ...base,
-    maxHeight: 'none',
-  }),
-  option: (base: any) => ({
-    ...base,
-    cursor: 'pointer',
-  }),
-  menuList: (base: any) => ({
-    ...base,
-    maxHeight: '300px',
-  }),
 };
 
 export const defaultCustomStyles = {
+  ...sharedMenuStyles,
   control: (base: any) => ({
     ...base,
     borderRadius: '19px',
-    borderColor: '#cbd5da',
+    borderColor: INACTIVE_BORDER,
+    backgroundColor: SURFACE,
     '&:hover': {
-      borderColor: '#cbd5da',
+      borderColor: INACTIVE_BORDER,
     },
   }),
   input: (base: any) => ({
     ...base,
     marginLeft: '8px',
+    color: FOREGROUND,
   }),
   placeholder: (base: any) => ({
     ...base,
     marginLeft: '8px',
-    color: '#767676',
+    color: TEXT_MUTED,
   }),
   singleValue: (base: any) => ({
     ...base,
     marginLeft: '8px',
+    color: FOREGROUND,
+  }),
+  multiValue: (base: any) => ({
+    ...base,
+    backgroundColor: PRIMARY_SOFT,
+    color: PRIMARY,
+  }),
+  multiValueLabel: (base: any) => ({
+    ...base,
+    color: PRIMARY,
+  }),
+  multiValueRemove: (base: any) => ({
+    ...base,
+    color: PRIMARY,
+    ':hover': {
+      ...base[':hover'],
+      backgroundColor: PRIMARY,
+      color: SURFACE,
+    },
   }),
 };

@@ -79,7 +79,7 @@ export default function AboutModal({ onClose }: AboutModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="about-title"
-        className="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[85vh] flex flex-col text-dvrpc-gray-1"
+        className="bg-surface rounded-lg shadow-xl w-full max-w-3xl max-h-[85vh] flex flex-col text-dvrpc-gray-1"
       >
         <div className="flex items-center justify-between px-5 pt-3 pb-3 border-b border-dvrpc-gray-7">
           <h2 id="about-title" className="text-xl font-bold text-dvrpc-blue-3">
@@ -270,6 +270,15 @@ export default function AboutModal({ onClose }: AboutModalProps) {
                 no tomada por cualquier persona que dependa de cualquier
                 información o dato suministrado aquí
               </p>
+              <p>
+                For more information, visit{' '}
+                <a
+                  href="https://www.dvrpc.org/about-us/policies"
+                  target="_blank"
+                >
+                  Policies
+                </a>
+              </p>
             </div>
           )}
         </div>
@@ -278,7 +287,7 @@ export default function AboutModal({ onClose }: AboutModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-2xl border border-dvrpc-blue-3 bg-white px-4 py-1.5 text-sm font-semibold text-dvrpc-blue-1 shadow-sm hover:bg-[#eff6fb] hover:shadow transition-all cursor-pointer"
+            className="rounded-2xl border border-dvrpc-blue-3 bg-surface px-4 py-1.5 text-sm font-semibold text-dvrpc-blue-1 shadow-sm hover:bg-primary-soft hover:shadow transition-all cursor-pointer"
           >
             Close
           </button>

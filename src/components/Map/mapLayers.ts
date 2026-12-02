@@ -9,7 +9,7 @@ const getLayers = (): LayerMap => ({
     'source-layer': 'countyboundaries',
     paint: {
       'line-width': 2.5,
-      'line-color': '#505a5e',
+      'line-color': themeColor('--color-map-outline'),
     },
     filter: ['==', 'dvrpc_reg', 'Yes'],
   },
@@ -27,7 +27,7 @@ const getLayers = (): LayerMap => ({
         1,
         0.5,
       ],
-      'line-color': '#505a5e',
+      'line-color': themeColor('--color-map-outline'),
     },
     filter: ['==', 'dvrpc_reg', 'Yes'],
     minzoom: 9,
@@ -38,7 +38,7 @@ const getLayers = (): LayerMap => ({
     source: 'countyboundaries',
     'source-layer': 'countyboundaries',
     paint: {
-      'fill-color': '#505a5e',
+      'fill-color': themeColor('--color-map-outline'),
       'fill-opacity': [
         'case',
         ['boolean', ['feature-state', 'hover'], false],
@@ -56,7 +56,7 @@ const getLayers = (): LayerMap => ({
     source: 'dvrpc_mcd_phicpa',
     'source-layer': 'dvrpc_mcd_phicpa',
     paint: {
-      'fill-color': '#505a5e',
+      'fill-color': themeColor('--color-map-outline'),
       'fill-opacity': [
         'case',
         ['boolean', ['feature-state', 'hover'], false],
@@ -88,10 +88,10 @@ const getLayers = (): LayerMap => ({
       'line-color': [
         'case',
         ['boolean', ['feature-state', 'selected'], false],
-        '#ffffff',
+        themeColor('--color-map-halo'),
         ['boolean', ['feature-state', 'hover'], false],
-        '#ffb000',
-        '#ffffff',
+        themeColor('--color-csa-hover'),
+        themeColor('--color-map-halo'),
       ],
       'line-width': [
         'case',
@@ -121,9 +121,9 @@ const getLayers = (): LayerMap => ({
       'line-color': [
         'case',
         ['boolean', ['feature-state', 'selected'], false],
-        '#b33f00',
+        themeColor('--color-csa-selected'),
         ['boolean', ['feature-state', 'hover'], false],
-        '#ffb000',
+        themeColor('--color-csa-hover'),
         themeColor('--color-csa'),
       ],
       'line-width': [
@@ -147,9 +147,9 @@ const getLayers = (): LayerMap => ({
       'fill-color': [
         'case',
         ['boolean', ['feature-state', 'selected'], false],
-        '#b33f00',
+        themeColor('--color-csa-selected'),
         ['boolean', ['feature-state', 'hover'], false],
-        '#ffb000',
+        themeColor('--color-csa-hover'),
         themeColor('--color-csa'),
       ],
       'fill-opacity': [
@@ -172,7 +172,7 @@ const getLayers = (): LayerMap => ({
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 12, 14, 32],
       'circle-color': themeColor('--color-state'),
       'circle-opacity': 0.9,
-      'circle-stroke-color': 'red',
+      'circle-stroke-color': themeColor('--color-map-highlight'),
       'circle-stroke-width': [
         'case',
         ['boolean', ['feature-state', 'hover'], false],
@@ -197,7 +197,7 @@ const getLayers = (): LayerMap => ({
       'text-allow-overlap': true,
     },
     paint: {
-      'text-color': 'white',
+      'text-color': themeColor('--color-map-label'),
     },
     filter: ['>', ['get', 'project_count'], 0],
   },
@@ -209,7 +209,7 @@ const getLayers = (): LayerMap => ({
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 9, 14, 25],
       'circle-color': themeColor('--color-county'),
       'circle-opacity': 0.9,
-      'circle-stroke-color': 'red',
+      'circle-stroke-color': themeColor('--color-map-highlight'),
       'circle-stroke-width': [
         'case',
         ['boolean', ['feature-state', 'hover'], false],
@@ -244,7 +244,7 @@ const getLayers = (): LayerMap => ({
       'text-allow-overlap': true,
     },
     paint: {
-      'text-color': 'white',
+      'text-color': themeColor('--color-map-label'),
     },
     filter: [
       'case',
@@ -262,7 +262,7 @@ const getLayers = (): LayerMap => ({
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 11, 14, 20],
       'circle-color': themeColor('--color-municipality'),
       'circle-opacity': 0.9,
-      'circle-stroke-color': 'red',
+      'circle-stroke-color': themeColor('--color-map-highlight'),
       'circle-stroke-width': [
         'case',
         ['boolean', ['feature-state', 'hover'], false],
@@ -287,7 +287,7 @@ const getLayers = (): LayerMap => ({
       'text-allow-overlap': true,
     },
     paint: {
-      'text-color': 'white',
+      'text-color': themeColor('--color-map-label'),
     },
     filter: ['>', ['get', 'project_count'], 0],
   },

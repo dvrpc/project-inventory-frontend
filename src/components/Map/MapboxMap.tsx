@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { usePrefersDarkMode } from '@hooks/usePrefersDarkMode';
 import mapboxgl, { Popup } from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import sources from './mapSources';
@@ -25,6 +26,9 @@ import {
 import { useMapHover } from './hooks/useMapHover';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN as string;
+
+const LIGHT_MAP_STYLE = 'mapbox://styles/ckirby98/cmndm12qu000m01qlb48t3970';
+const DARK_MAP_STYLE = 'mapbox://styles/mapbox/dark-v11';
 
 interface Props {
   projects: ProjectType[] | undefined;
@@ -74,6 +78,7 @@ export default function MapboxMap(props: Props) {
   const { state, county, mcd } = useGisSourcesFromUrl();
 
   const {
+    selectionsRef,
     setFeatureStateForGeo,
     addSelection,
     addCsaSelection,
@@ -82,6 +87,9 @@ export default function MapboxMap(props: Props) {
   const { clearHover, setHover, clearHoverRef } = useMapHover(
     setFeatureStateForGeo
   );
+
+  const isDark = usePrefersDarkMode();
+  const appliedDarkRef = useRef(isDark);
 
   const updateSearchParamsRef = useRef(updateSearchParams);
   const mapContainer = useRef<HTMLDivElement | null>(null);
@@ -133,6 +141,51 @@ export default function MapboxMap(props: Props) {
     ]) {
       if (map.getLayer(layerId)) map.setFilter(layerId, filter);
     }
+  }
+
+  function addSourcesAndLayers(map: mapboxgl.Map) {
+    for (const source in sources) {
+      if (!map.getSource(source)) map.addSource(source, sources[source]);
+    }
+
+    for (const [sourceId, data] of Object.entries(sourceDataRef.current)) {
+      if (!data) continue;
+      (map.getSource(sourceId) as mapboxgl.GeoJSONSource)?.setData(data);
+    }
+
+    const layers = getLayers();
+    for (const layer in layers) {
+      if (!map.getLayer(layers[layer].id)) map.addLayer(layers[layer]);
+    }
+
+    updateCustomStudyAreaFilters(map);
+  }
+
+  function restoreSelectionsFromUrl(map: mapboxgl.Map, zoom: boolean) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const geoParam = urlParams.get('geo');
+    if (!geoParam) return;
+
+    if (geoParam === '0') {
+      const projectId = urlParams.get('project');
+      const project = projectsRef.current?.find((p) => p.id === projectId);
+      const id = project?.id;
+      if (id) {
+        addCsaSelection(map, id, CSA_POLYGON_SOURCE, CSA_POLYGON_SOURCE);
+        if (zoom) zoomToCsa(id);
+      }
+    } else {
+      const geoIds = geoParam.split(',').filter(Boolean);
+      geoIds.forEach((geo) => {
+        const source = geoLengthSourceMap[geo.length];
+        if (!source) return;
+        addSelection(map, geo, source);
+      });
+
+      if (zoom && geoParam !== '1') zoomToGeoid(geoParam);
+    }
+
+    prevGeoRef.current = geoParam;
   }
 
   const totalRegionalProjects =
@@ -191,7 +244,7 @@ export default function MapboxMap(props: Props) {
     } else if (topSource === 'municipalCentroids') {
       tooltipDisplayName = e.features[0].properties?.mun_name;
     }
-    const tooltipHTML = `<span className='text-lg text-dvrpc-gray-1'>${tooltipDisplayName}</span>`;
+    const tooltipHTML = `<span className='text-lg text-foreground'>${tooltipDisplayName}</span>`;
     tooltip.setLngLat(e.lngLat.wrap()).setHTML(tooltipHTML).addTo(map);
   };
 
@@ -382,6 +435,27 @@ export default function MapboxMap(props: Props) {
   }, [hoveredCsaPubId]);
 
   useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (appliedDarkRef.current === isDark) return;
+    appliedDarkRef.current = isDark;
+
+    selectionsRef.current.clear();
+    clearHoverRef();
+    tooltip.remove();
+
+    map.setStyle(isDark ? DARK_MAP_STYLE : LIGHT_MAP_STYLE, {
+      diff: false,
+      localFontFamily: undefined,
+      localIdeographFontFamily: undefined,
+    });
+    map.once('style.load', () => {
+      addSourcesAndLayers(map);
+      restoreSelectionsFromUrl(map, false);
+    });
+  }, [isDark, clearHoverRef, selectionsRef]);
+
+  useEffect(() => {
     if (!mapContainer.current) return;
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -402,7 +476,7 @@ export default function MapboxMap(props: Props) {
 
     const map = (mapRef.current = new mapboxgl.Map({
       container: mapContainer.current,
-      style: 'mapbox://styles/ckirby98/cmndm12qu000m01qlb48t3970',
+      style: isDark ? DARK_MAP_STYLE : LIGHT_MAP_STYLE,
       center: initialBounds.getCenter(),
       zoom: initialZoom,
       trackResize: true,
@@ -410,44 +484,13 @@ export default function MapboxMap(props: Props) {
     }));
 
     map.on('load', () => {
-      const layers = getLayers();
-
       map.resize();
 
       map.addControl(geocoder, 'top-right');
       map.addControl(new CustomNavigationControl({}, INITIAL_BOUNDS));
 
-      for (const source in sources) map.addSource(source, sources[source]);
-      for (const [sourceId, data] of Object.entries(sourceDataRef.current)) {
-        if (!data) continue;
-        (map.getSource(sourceId) as mapboxgl.GeoJSONSource)?.setData(data);
-      }
-      for (const layer in layers) map.addLayer(layers[layer]);
-      updateCustomStudyAreaFilters(map);
-
-      // Restore selections from URL on initial load
-      const geoParam = urlParams.get('geo');
-      if (geoParam) {
-        if (geoParam === '0') {
-          const projectId = urlParams.get('project');
-          const project = projectsRef.current?.find((p) => p.id === projectId);
-          const id = project?.id;
-          if (id) {
-            addCsaSelection(map, id, CSA_POLYGON_SOURCE, CSA_POLYGON_SOURCE);
-            zoomToCsa(id);
-          }
-        } else {
-          const geoIds = geoParam.split(',').filter(Boolean);
-          geoIds.forEach((geo) => {
-            const source = geoLengthSourceMap[geo.length];
-            if (!source) return;
-            addSelection(map, geo, source);
-          });
-
-          if (geoParam !== '1') zoomToGeoid(geoParam);
-        }
-        prevGeoRef.current = geoParam;
-      }
+      addSourcesAndLayers(map);
+      restoreSelectionsFromUrl(map, true);
     });
 
     map.on('moveend', () => {

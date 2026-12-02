@@ -66,11 +66,11 @@ export default function SortDropdown() {
         <ArrowUpDown className="ml-2 align-middle" size={20} />
       </button>
       {dropdownOpen && (
-        <div className="absolute mt-2 right-0 w-40 top-full bg-white border border-gray-300 rounded shadow-lg z-50">
+        <div className="absolute mt-2 right-0 w-40 top-full bg-surface border border-border rounded shadow-lg z-50">
           {Object.entries(optionsMap).map(([key, value]) => (
             <div
               key={key}
-              className={`px-4 py-2 hover:bg-gray-100 cursor-pointer ${key === selectedOption ? 'font-semibold' : ''}`}
+              className={`px-4 py-2 hover:bg-surface-muted cursor-pointer ${key === selectedOption ? 'font-semibold' : ''}`}
               onClick={() => handleSelectOption(key as SortOption)}
             >
               {value}
