@@ -228,7 +228,13 @@ export default function ProjectPanel(props: Props) {
             onMouseEnter={() => setPinHovered(true)}
             onMouseLeave={() => setPinHovered(false)}
           >
-            <MapPin color={pinHovered ? '#005475' : '#0078ae'} />
+            <MapPin
+              style={{
+                color: pinHovered
+                  ? 'var(--primary-hover)'
+                  : 'var(--primary)',
+              }}
+            />
           </button>
         </div>
         <Project
@@ -304,7 +310,7 @@ export default function ProjectPanel(props: Props) {
                   {isExporting ? 'Exporting...' : 'Export CSV'}
                 </button>
               </div>
-              <div className="mt-1 flex flex-wrap gap-2 text-sm text-white">
+              <div className="mt-1 flex flex-wrap gap-2 text-sm text-on-feature">
                 {breakdownItems.map((item) =>
                   item.value > 0 ? (
                     <span
@@ -353,7 +359,7 @@ export default function ProjectPanel(props: Props) {
                 <button
                   type="button"
                   onClick={handleShowLess}
-                  className="mx-auto w-fit inline-flex items-center gap-1 rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-medium text-dvrpc-gray-2 hover:bg-gray-50 transition-colors cursor-pointer"
+                  className="mx-auto w-fit inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-dvrpc-gray-2 hover:bg-surface-muted transition-colors cursor-pointer"
                 >
                   <ChevronUp size={14} />
                   Show less
@@ -364,7 +370,7 @@ export default function ProjectPanel(props: Props) {
             <button
               type="button"
               onClick={handleShowLess}
-              className="mx-auto w-fit inline-flex items-center gap-1 rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-medium text-dvrpc-gray-2 hover:bg-gray-50 transition-colors cursor-pointer"
+              className="mx-auto w-fit inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-dvrpc-gray-2 hover:bg-surface-muted transition-colors cursor-pointer"
             >
               <ChevronUp size={14} />
               Show less
@@ -376,7 +382,7 @@ export default function ProjectPanel(props: Props) {
           <button
             type="button"
             onClick={handleShowMore}
-            className="mx-auto w-fit rounded-2xl border border-dvrpc-blue-3 bg-white px-4 py-1.5 text-sm font-semibold text-dvrpc-blue-1 shadow-sm hover:bg-[#eff6fb] hover:shadow transition-all cursor-pointer"
+            className="mx-auto w-fit rounded-2xl border border-dvrpc-blue-3 bg-surface px-4 py-1.5 text-sm font-semibold text-dvrpc-blue-1 shadow-sm hover:bg-primary-soft hover:shadow transition-all cursor-pointer"
           >
             {parentNames
               ? `+ Show ${parentNames.county} and ${parentNames.state} projects`
@@ -388,7 +394,7 @@ export default function ProjectPanel(props: Props) {
           <button
             type="button"
             onClick={handleShowLess}
-            className="mx-auto w-fit inline-flex items-center gap-1 rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-medium text-dvrpc-gray-2 hover:bg-gray-50 transition-colors cursor-pointer"
+            className="mx-auto w-fit inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-dvrpc-gray-2 hover:bg-surface-muted transition-colors cursor-pointer"
           >
             <ChevronUp size={14} />
             Show less

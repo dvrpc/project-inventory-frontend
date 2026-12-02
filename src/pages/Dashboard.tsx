@@ -46,7 +46,7 @@ export default function Dashboard() {
               hoveredCsaPubId={hoveredCsaPubId}
             />
           </div>
-          <div className="sm:w-1/2 flex flex-col h-full z-10 border-t border-l border-dvrpc-gray-5 min-h-0 ">
+          <div className="sm:w-1/2 flex flex-col h-full z-10 border-t border-l border-dvrpc-gray-5 dark:border-dvrpc-gray-7 min-h-0 ">
             <ProjectPanel
               projects={projects}
               total={total}

@@ -105,7 +105,7 @@ export default function Header() {
               <div
                 title={profile.name}
                 onClick={() => setDropdownOpen((o) => !o)}
-                className="h-8 w-8 rounded-full cursor-pointer flex items-center justify-center bg-dvrpc-blue-3 text-white text-sm font-medium select-none"
+                className="h-8 w-8 rounded-full cursor-pointer flex items-center justify-center bg-primary-solid text-on-primary text-sm font-medium select-none"
               >
                 {initials}
               </div>
@@ -116,12 +116,12 @@ export default function Header() {
                 title={profile.name}
                 onClick={() => setDropdownOpen((o) => !o)}
                 onError={() => setImgFailed(true)}
-                className="h-8 w-8 rounded-full cursor-pointer hover:ring-2 hover:ring-dvrpc-blue-3"
+                className="h-8 w-8 rounded-full cursor-pointer hover:ring-2 hover:ring-primary"
               />
             )}
             {dropdownOpen && (
-              <div className="absolute right-0 mt-2 w-40 bg-white border border-dvrpc-gray-7 rounded shadow-md z-50">
-                <div className="px-4 py-2 text-xs text-gray-500 border-b border-dvrpc-gray-7 truncate">
+              <div className="absolute right-0 mt-2 w-40 bg-surface border border-dvrpc-gray-7 rounded shadow-md z-50">
+                <div className="px-4 py-2 text-xs text-muted border-b border-dvrpc-gray-7 truncate">
                   {profile.name}
                 </div>
                 {isAdmin && (
@@ -130,14 +130,14 @@ export default function Header() {
                       setDropdownOpen(false);
                       navigate('/admin');
                     }}
-                    className="w-full text-left px-4 py-2 text-sm hover:bg-gray-50"
+                    className="w-full text-left px-4 py-2 text-sm hover:bg-surface-muted"
                   >
                     Admin
                   </button>
                 )}
                 <button
                   onClick={logout}
-                  className="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-gray-50"
+                  className="w-full text-left px-4 py-2 text-sm text-danger hover:bg-surface-muted"
                 >
                   Logout
                 </button>

@@ -596,8 +596,8 @@ export default function Filters() {
             onClick={() => setDropdownOpen((o) => !o)}
             className={`h-10 px-4 rounded-2xl border text-sm font-medium flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
               hasOverflowActive
-                ? 'bg-white border-dvrpc-blue-3 border-2 text-dvrpc-blue-1 hover:bg-[#eff6fb]'
-                : 'border-gray-300 bg-white hover:bg-gray-50'
+                ? 'bg-surface border-dvrpc-blue-3 border-2 text-dvrpc-blue-1 hover:bg-primary-soft'
+                : 'border-border bg-surface hover:bg-surface-muted'
             }`}
           >
             <SlidersHorizontal />
@@ -607,7 +607,7 @@ export default function Filters() {
           </button>
 
           {dropdownOpen && (
-            <div className="absolute right-0 top-12 bg-white border border-gray-200 rounded-xl shadow-lg p-4 z-50 flex flex-col gap-3 min-w-64">
+            <div className="absolute right-0 top-12 bg-surface border border-border rounded-xl shadow-lg p-4 z-50 flex flex-col gap-3 min-w-64">
               {overflowFilters.map((key) => renderFilter(key, 'w-full'))}
             </div>
           )}
