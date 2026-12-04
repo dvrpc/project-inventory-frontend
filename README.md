@@ -1,6 +1,6 @@
 # Project Inventory Frontend
 
-- requires [[backend](https://github.com/dvrpc/project-inventory-api)]
+- requires [[backend](https://github.com/dvrpc/project-inventory-api)].
 
 ## Setup
 
