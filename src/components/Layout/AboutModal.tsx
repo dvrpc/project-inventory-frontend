@@ -244,31 +244,31 @@ export default function AboutModal({ onClose }: AboutModalProps) {
               className="space-y-4"
             >
               <p>
-                This web page is a public resource of general information. The
-                Delaware Valley Regional Planning Commission (DVRPC) makes no
-                warranty, representation, or guarantee as to the content,
-                sequence, accuracy, timeliness, or completeness of any of the
-                spatial data or database information provided herein. DVRPC and
-                partner state, local, and other agencies shall assume no
-                liability for errors, omissions, or inaccuracies in the
-                information provided regardless of how caused; or any decision
-                made or action taken or not taken by any person relying on any
-                information or data furnished within.
+                DVRPC excludes any and all implied warranties of merchantability
+                and fitness for any digital file obtained from DVRPC. No
+                guarantees are expressed or implied as to the use or application
+                of the digital information supplied. DVRPC assumes no
+                responsibility to maintain them in any manner or form.
               </p>
-
               <p>
-                Esta página web es un recurso público de información general. La
-                Comisión de Planificación Regional del Valle Delaware (DVRPC) no
-                expresa ninguna garantía, representación, o promesa con respecto
-                al contenido, secuencia, precisión, actualización o completud de
-                cualquiera de los datos espaciales o información de base de
-                datos suministrados aquí. DVRPC y sus asociadas agencias
-                estatales, locales, y otros socios no asumirán responsabilidad
-                ninguna por errores, omisiones, o inexactitudes presentes en la
-                información providenciada, independientemente de cómo se
-                produjeron; o, por cualquiera decisión hecha o acción tomada o
-                no tomada por cualquier persona que dependa de cualquier
-                información o dato suministrado aquí
+                DVRPC will not be liable for and the user agrees to hold DVRPC
+                harmless from and against any direct, indirect, special,
+                incidental, or consequential damages arising out of the use or
+                inability to use the material supplied, or arising out of any
+                inaccuracy or defect in the digital information supplied.
+              </p>
+              <p>
+                Recipients of DVRPC digital files are not entitled to any file
+                revisions, updates, corrections, or new releases.
+              </p>
+              <p>
+                Recipients of DVRPC digital files are encouraged to credit DVRPC
+                as the source of the data when producing maps, graphics, or
+                other documents that utilize DVRPC files.
+              </p>
+              <p>
+                Any questions regarding digital files may be directed to{' '}
+                <a href="mailto:data@dvrpc.org">data@dvrpc.org</a>.
               </p>
               <p>
                 For more information, visit{' '}

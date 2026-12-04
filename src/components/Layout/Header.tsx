@@ -84,7 +84,7 @@ export default function Header() {
       >
         <DVRPCMini className="mt-3 md:h-12 sm:h-10 h-8 text-dvrpc-blue-3" />
       </a>
-      <h1 className="md:text-3xl sm:text-2xl text-xl font-bold border-l-3 pl-4 line-clamp-1">
+      <h1 className="font-display md:text-3xl sm:text-2xl text-xl font-bold border-l-3 pl-4 line-clamp-1">
         Project Inventory Tool
       </h1>
 

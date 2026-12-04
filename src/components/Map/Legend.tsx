@@ -1,7 +1,37 @@
 import { X } from 'lucide-react';
 import { useState } from 'react';
 
-const legendIconSize = 18;
+const legendIconSize = 24;
+
+const bubbleSizes = {
+  state: 11,
+  county: 8.5,
+  municipality: 7,
+} as const;
+
+function LegendBubble({
+  color,
+  radius,
+}: {
+  color: string;
+  radius: number;
+}) {
+  return (
+    <svg
+      width={legendIconSize}
+      height={legendIconSize}
+      className="shrink-0"
+      aria-hidden="true"
+    >
+      <circle
+        cx={legendIconSize / 2}
+        cy={legendIconSize / 2}
+        r={radius}
+        fill={color}
+      />
+    </svg>
+  );
+}
 
 export default function Legend() {
   const [open, setOpen] = useState(true);
@@ -18,40 +48,30 @@ export default function Legend() {
         </button>
 
         <div className="flex items-center gap-2">
-          <svg width={legendIconSize} height={legendIconSize}>
-            <circle
-              cx={legendIconSize / 2}
-              cy={legendIconSize / 2}
-              r={legendIconSize / 2}
-              fill="var(--color-state)"
-            />
-          </svg>
+          <LegendBubble color="var(--color-state)" radius={bubbleSizes.state} />
           <span>State Projects</span>
         </div>
         <div className="flex items-center gap-2">
-          <svg width={legendIconSize} height={legendIconSize}>
-            <circle
-              cx={legendIconSize / 2}
-              cy={legendIconSize / 2}
-              r={legendIconSize / 2}
-              fill="var(--color-county)"
-            />
-          </svg>
+          <LegendBubble
+            color="var(--color-county)"
+            radius={bubbleSizes.county}
+          />
           <span>County Projects</span>
         </div>
         <div className="flex items-center gap-2">
-          <svg width={legendIconSize} height={legendIconSize}>
-            <circle
-              cx={legendIconSize / 2}
-              cy={legendIconSize / 2}
-              r={legendIconSize / 2}
-              fill="var(--color-municipality)"
-            />
-          </svg>
+          <LegendBubble
+            color="var(--color-municipality)"
+            radius={bubbleSizes.municipality}
+          />
           <span>Municipal Projects</span>
         </div>
         <div className="col-span-2 place-self-center flex items-center gap-2">
-          <svg width={legendIconSize} height={legendIconSize}>
+          <svg
+            width={legendIconSize}
+            height={legendIconSize}
+            className="shrink-0"
+            aria-hidden="true"
+          >
             <line
               x1={0}
               y1={legendIconSize / 2}
