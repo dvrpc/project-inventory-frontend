@@ -152,20 +152,20 @@ export default function AboutModal({ onClose }: AboutModalProps) {
                 <ul className="ml-8 list-disc space-y-1">
                   <li>
                     Use the filter bar above the map to narrow projects by
-                    geography, keywords, category, status (only available to
-                    DVRPC users), type, and year.
+                    geography, keywords, category, funding source, agency,
+                    topics, and year.
                   </li>
                   <li>
                     Filters can be combined to narrow results. Some filters,
                     like geography, keywords, and agencies allow multiple
-                    selections
+                    selections.
                   </li>
                   <li>
-                    To view just DVRPC projects, select the DVRPC agency filter
+                    To view DVRPC projects only, select the DVRPC agency filter
                     or select DVRPC as the funding source.
                   </li>
                   <li>
-                    Panning and zooming the map will continously update the
+                    Panning and zooming the map will continuously update the
                     project panel to show only projects within the extent of the
                     map. Any projects within a municipality, county, or state
                     that clips the extent of the map will appear in the results,
@@ -183,12 +183,13 @@ export default function AboutModal({ onClose }: AboutModalProps) {
                     Use the sort control in the project panel to reorder
                     results. Projects can be sorted by geography (default),
                     year, and alphabetically. The geography sort shows projects
-                    depending on your zoom level. Lower level geography projects
-                    are prioritized when zoomed further in, while higher level
-                    geography projects are prioritized when zoomed further out
+                    depending on your zoom level. Lower-level geography projects
+                    are prioritized when zoomed further in, while higher-level
+                    geography projects are prioritized when zoomed further out.
                   </li>
                   <li>
-                    Sign in with a DVRPC account to access additional features
+                    Signed in DVRPC users can filter by WPIDs, and view
+                    additional projects using the status filter.
                   </li>
                 </ul>
               </section>
