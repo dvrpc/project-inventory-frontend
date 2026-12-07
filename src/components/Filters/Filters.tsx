@@ -42,11 +42,10 @@ const filterKeys = [
   'keywords',
   'project',
   'status',
+  'topics',
   'fundingSource',
   'agencyGroup',
-  'topics',
   'wpids',
-
   'yearFrom',
   'yearTo',
   'reset',
