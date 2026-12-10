@@ -10,14 +10,23 @@
       rel="stylesheet"
     />
     <title>Project Inventory Tool</title>
-    <link
-      rel="icon"
-      type="image/png"
-      href="/src/assets/bug-favicon.png"
-    />
+    <link rel="icon" type="image/png" href="/src/assets/bug-favicon.png" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-JBJS8YDBDQ"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-JBJS8YDBDQ');
+    </script>
   </body>
 </html>
